@@ -1,6 +1,6 @@
 import TaskItem from './TaskItem'
 
-function TaskList ({ tasks }){
+function TaskList ({ tasks, toggleTask }){
 
     return(
         <ul className="list-group">
@@ -13,6 +13,7 @@ function TaskList ({ tasks }){
                     priority={task.priority}
                     dueDate={task.dueDate}
                     completed={task.completed}
+                    toggleTask={toggleTask}
                 />
                 )
             })}

@@ -22,10 +22,14 @@ function App() {
     }))
   }
 
+  function deleteTask(id){
+    setTasks(prevTasks => prevTasks.filter(task => task.id !== id))
+  }
+
   return (
     <>
       <TaskForm addTask={addTask}/>
-      <TaskList tasks={tasks} toggleTask={toggleTask} />
+      <TaskList tasks={tasks} toggleTask={toggleTask} deleteTask={deleteTask} />
     </>
   )
 }

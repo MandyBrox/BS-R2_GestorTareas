@@ -44,10 +44,15 @@ function App() {
     return false
   })
 
+  const pendingTasks = tasks.filter(task => {
+    return !task.completed
+  }).length
+
   return (
     <>
       <TaskForm addTask={addTask}/>
       <Filters setFilter={setFilter}/>
+      <p>Tareas pendientes: {pendingTasks}</p>
       <TaskList tasks={filteredTasks} toggleTask={toggleTask} deleteTask={deleteTask} />
     </>
   )

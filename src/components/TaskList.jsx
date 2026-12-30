@@ -3,7 +3,7 @@ import TaskItem from './TaskItem'
 function TaskList ({ tasks, toggleTask, deleteTask }){
 
     return(
-        <ul className="list-group">
+        <ul className="list-unstyled d-flex flex-column gap-2">
             {tasks.map((task) => {
                 return(
                 <TaskItem

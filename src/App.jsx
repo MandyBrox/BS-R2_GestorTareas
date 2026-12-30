@@ -57,12 +57,21 @@ function App() {
   }).length
 
   return (
-    <>
+    <main className="app-container">
+      <header className="text-center mb-4">
+        <h1 className="fw-bold app-title">MI LISTA DE TAREAS</h1>
+        <p className="app-subtitle">Organiza tu día</p>
+      </header>
       <TaskForm addTask={addTask}/>
-      <Filters setFilter={setFilter}/>
-      <p>Tareas pendientes: {pendingTasks}</p>
+      <div className="task-toolbar d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 mb-3">
+        <p className="mb-0 pending-counter">
+            <span className="counter-label">Tareas pendientes</span>
+            <span className="counter-number">{pendingTasks}</span>
+        </p>
+        <Filters filter={filter} setFilter={setFilter}/>
+      </div>
       <TaskList tasks={filteredTasks} toggleTask={toggleTask} deleteTask={deleteTask} />
-    </>
+    </main>
   )
 }
 

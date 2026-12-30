@@ -32,7 +32,9 @@ function TaskForm({ addTask }){
   }
 
   return(
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="card task-form-card p-4 mb-4">
+
+    <h4 className="mb-4 form-title">Nueva tarea</h4>
 
     <div className="mb-3">
         <label htmlFor="title" className="form-label">Título</label>
@@ -44,7 +46,8 @@ function TaskForm({ addTask }){
             )}
     </div>
 
-    <div className="mb-3">
+    <div className="row">
+    <div className="col-md-6 mb-3">
         <label htmlFor="priority" className="form-label">Prioridad</label>
         <select id="priority" className="form-select"  value={priority} onChange={(e) => setPriority(e.target.value)}>
             <option value="baja">Baja</option>
@@ -53,12 +56,13 @@ function TaskForm({ addTask }){
         </select>
     </div>
 
-    <div className="mb-3">
+    <div className="col-md-6 mb-3">
         <label htmlFor="dueDate" className="form-label" >Fecha límite</label>
         <input type="date" className="form-control" id="dueDate" value={dueDate} onChange={(e) => setDueDate(e.target.value)}/>
     </div>
+    </div>
 
-    <button type="submit" className="btn btn-primary">Añadir tarea</button>
+    <button type="submit" className="btn btn-add-task">Añadir tarea</button>
 
     </form>
   )

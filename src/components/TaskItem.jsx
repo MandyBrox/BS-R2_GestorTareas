@@ -5,27 +5,32 @@ function TaskItem ({ id, title, priority, dueDate, completed, toggleTask, delete
 
     return(
         <>
-        <li className="list-group-item d-flex justify-content-between align-items-center">
-            <div>
-                <span className={completed ? "text-decoration-line-through" : ""}>{title}</span>
-                {dueDate}
+        <li className="task-card d-flex flex-wrap justify-content-between align-items-center gap-3 p-3">
+            <div className="flex-grow-1 me-3 text-start">
+                <span className={`task-title ${completed ? "text-decoration-line-through" : ""}`}>
+                    {title}
+                </span>
+                <small className="task-date ms-2">{dueDate}</small>
             </div>
-            <div>
-                <span className={`badge ${priority ==='alta' ? "bg-danger" : priority === 'media' ? "bg-warning text-dark" : "bg-success"}`}>
-                    {priority}</span>
+            <div className="text-center me-4">
+                <span className={`priority-badge priority-${priority}`}>
+                    {priority}
+                </span>
             </div>
 
-            <button type="button"
-              onClick={() => toggleTask(id)}
-              className="btn btn-primary">
-                {completed ? "Reabrir" : "Completar"}
-            </button>
+            <div className="task-actions">
+                <button type="button"
+                onClick={() => toggleTask(id)}
+                className="btn btn-sm task-btn btn-complete">
+                    {completed ? "Reabrir" : "Completar"}
+                </button>
 
-            <button type="button"
-              onClick={() => setShowModal(true)}
-              className="btn btn-danger btn-sm">
-                Eliminar
-            </button>
+                <button type="button"
+                onClick={() => setShowModal(true)}
+                className="btn btn-sm task-btn btn-delete">
+                    Eliminar
+                </button>
+            </div>
         </li>
 
         {showModal && (

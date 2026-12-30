@@ -2,9 +2,11 @@ import { useState } from 'react'
 import './App.css'
 import TaskForm from './components/TaskForm'
 import TaskList from './components/TaskList'
+import Filters from './components/Filters'
 
 function App() {
   const [tasks, setTasks] = useState([])
+  const [filter, setFilter] = useState("todas")
 
   function addTask(task) {
     setTasks(prevTasks => [...prevTasks, task])
@@ -26,10 +28,27 @@ function App() {
     setTasks(prevTasks => prevTasks.filter(task => task.id !== id))
   }
 
+  const filteredTasks = tasks.filter(task => {
+    if (filter === "todas") {
+        return true
+    }
+
+    if (filter === "pendientes") {
+        return !task.completed
+    }
+
+    if (filter === "completadas") {
+        return task.completed
+    }
+
+    return false
+  })
+
   return (
     <>
       <TaskForm addTask={addTask}/>
-      <TaskList tasks={tasks} toggleTask={toggleTask} deleteTask={deleteTask} />
+      <Filters setFilter={setFilter}/>
+      <TaskList tasks={filteredTasks} toggleTask={toggleTask} deleteTask={deleteTask} />
     </>
   )
 }
